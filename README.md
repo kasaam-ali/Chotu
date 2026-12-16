@@ -146,18 +146,6 @@ Every chat starts with your `AGENTS.md`. Raw notes are cited, never edited.
 4. On first run, add a free [Gemini key](https://aistudio.google.com/apikey) or sign
    in with Claude or ChatGPT.
 
-### Build From Source
-
-```bash
-git clone https://github.com/kasaam-ali/Chotu.git
-cd Chotu/showcase/tauri
-(cd sidecar && npm ci && npm test)
-./build.sh
-```
-
-Needs Rust, Node.js 22+, and the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/).
-Local models need vision, tool calls, and **32k+ context**.
-
 ---
 
 ## 🛡️ 8. Safety and Privacy
