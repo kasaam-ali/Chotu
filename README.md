@@ -19,58 +19,91 @@
 
 </div>
 
-## Install
+## 🔗 Quick Links
 
-Windows: download the installer from the latest **Windows build** run in the
-[Actions tab](https://github.com/kasaam-ali/Chotu/actions), under Artifacts
-(**CHOTU-windows-x64-setup**). Unzip it and run the setup exe. It is unsigned, so
-SmartScreen may ask: choose **More info**, then **Run anyway**.
+- 🤖 **Repository:** [github.com/kasaam-ali/Chotu](https://github.com/kasaam-ali/Chotu)
+- 🪟 **Windows Installer:** [Actions tab](https://github.com/kasaam-ali/Chotu/actions), latest **Windows build** run, **CHOTU-windows-x64-setup** artifact
+- 🔑 **Free Gemini Key:** [AI Studio](https://aistudio.google.com/apikey)
 
-Build from source instead:
+---
 
-```bash
-git clone https://github.com/kasaam-ali/Chotu.git
-cd Chotu/showcase/tauri
-(cd sidecar && npm ci && npm test)
-./build.sh
+## 💡 1. The Idea: A Little Robot on Your Screen
+
+Most desktop assistants hide in a window. CHOTU lives on your screen as a small cartoon
+robot. Drag him anywhere and he walks with you: his legs step, his arms swing, and he
+turns to face the way he is going. Hold the talk keys, speak in Roman Urdu or English,
+and he answers out loud, points at things on your screen, draws to explain, clicks when
+you allow it, and calls tools grounded in your own notes.
+
+| Ordinary Assistant | CHOTU |
+| :--- | :--- |
+| Hidden in a chat window | **A walking robot who lives on your screen** |
+| English only | **Roman Urdu and English, both first-class** |
+| Types back at you | **Talks, listens, points, draws and clicks** |
+| Knows nothing about you | **Your notes folder is his memory (second brain)** |
+| Acts without asking | **Risky actions off by default, asks first** |
+
+---
+
+## 🏗️ 2. Architecture
+
+```mermaid
+flowchart LR
+    A["🎙️ Voice / ⌨️ Text / 🖱️ Drag"] --> B["🤖 CHOTU Robot Overlay\n(Tauri 2 + Vanilla JS)"]
+    B --> C["🧠 Node Agent Sidecar\n(gg-framework)"]
+    C --> D["✨ Gemini / Claude / ChatGPT / Local"]
+    C --> E["📚 Second Brain\n(Your Notes Folder)"]
+    C --> F["🛡️ Safety Gate\n(Actions Off by Default)"]
+    F --> G["🖱️ Point, Draw, Click, Tools"]
+    C --> H["🔊 Spoken Reply\n(Gemini / Fish Audio)"]
 ```
 
-- Needs Rust, Node.js 22+, [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/)
+| Layer | Responsibility | Implementation |
+| :--- | :--- | :--- |
+| **Desktop Shell** | Robot overlay, tray, global hotkeys, screenshots | Tauri 2 (Rust) |
+| **Character** | Walking, idle, listening, speaking and thinking states | Vanilla JavaScript, drawn in code, no image assets |
+| **Agent** | Reasoning, tool calls, memory, skills, routines | Node.js 22 sidecar (gg-framework) |
+| **Models** | Chat, vision, live voice | Gemini, Claude, ChatGPT, or local Ollama / LM Studio |
+| **Voice** | Speech to text and text to speech | Parakeet / Apple recognizer, Gemini or Fish Audio |
+| **Memory** | Facts, reminders, commitments, sessions | Local files in `~/Chotu`, nothing leaves your computer |
 
-## How it works
+---
 
-```md
-# how-it-works.md
-
-1. Hold Ctrl + Alt and talk
-2. CHOTU reads your notes
-3. He answers out loud
-4. He points, draws or clicks
-```
-
-Drag CHOTU anywhere on your screen and he walks with you: his legs step, his arms
-swing, and he turns to face the way he is going. Leave him alone and he idles with
-a soft bob and a blink, watching your cursor. He listens with his ears up, talks
-with his mouth and antenna, and thinks with three dots over his head.
-
-## Roman Urdu and English
+## 🗣️ 3. Roman Urdu and English
 
 Both languages are first-class, in text and voice:
 
-```md
-# languages.md
-
-- Speak Roman Urdu, CHOTU replies in Roman Urdu
-- Speak English, CHOTU answers in English
-- Mix the two, CHOTU replies in the same natural mix
-- Switch mid-conversation, CHOTU switches with you
-```
+| You Speak | CHOTU Replies |
+| :--- | :--- |
+| Roman Urdu | Roman Urdu |
+| English | English |
+| A natural mix of both | The same natural mix |
+| Switch mid-conversation | Switches with you at once |
 
 - Common Roman Urdu spelling variations are understood by intent, with no lectures
   about spelling. Technical terms stay in English, the way Pakistani users say them.
 - For Roman Urdu voice, Gemini Live mode works best: it understands and speaks Urdu well.
 
-## Second brain
+---
+
+## ✨ 4. Features
+
+| Feature | What It Does |
+| :--- | :--- |
+| 🤖 **Walking Robot** | Drag him anywhere, he walks, flips direction, idles, blinks and watches your cursor |
+| 🎙️ **Voice Talk** | Hold Ctrl + Alt and speak, spoken replies in your language |
+| 👀 **Screen Awareness** | Ask about your screen, or mark an area and ask about it |
+| 👉 **Point and Draw** | Rings, sketches and highlights on screen to explain things |
+| 🖱️ **Click and Act** | App control, file edits and commands, off by default |
+| 📚 **Second Brain** | Your notes folder is the memory, every chat starts with `AGENTS.md` |
+| 🧠 **Memory** | Facts, reminders, commitments and scheduled routines |
+| 🧩 **Skills and MCP** | Install skills, connect the services you choose |
+| 🌐 **Web** | Web search and fetch tools |
+| 🛡️ **Safety** | Actions off, risky steps ask first, no telemetry |
+
+---
+
+## 📚 5. Second Brain
 
 Your notes folder is the memory.
 
@@ -86,44 +119,50 @@ your-notes/
 └── .agents/
 ```
 
-```md
-# AGENTS.md
+Every chat starts with your `AGENTS.md`. Raw notes are cited, never edited.
 
-- Read _context first
-- Cite _raw, never edit it
-- Put outputs in _research
+---
+
+## ⌨️ 6. Shortcuts
+
+| Action | Keys |
+| :--- | :--- |
+| Talk | Ctrl + Alt |
+| Highlight an area | Hold and circle |
+| Type | Ctrl + Shift |
+| Show CHOTU | Ctrl + Shift + S |
+
+---
+
+## 🚀 7. Install
+
+### Windows
+
+1. Open the [Actions tab](https://github.com/kasaam-ali/Chotu/actions) and pick the
+   latest **Windows build** run.
+2. Download the **CHOTU-windows-x64-setup** artifact and unzip it.
+3. Run the setup exe. It is unsigned, so SmartScreen may ask: choose **More info**,
+   then **Run anyway**.
+4. On first run, add a free [Gemini key](https://aistudio.google.com/apikey) or sign
+   in with Claude or ChatGPT.
+
+### Build From Source
+
+```bash
+git clone https://github.com/kasaam-ali/Chotu.git
+cd Chotu/showcase/tauri
+(cd sidecar && npm ci && npm test)
+./build.sh
 ```
 
-- Every chat starts with your `AGENTS.md`
+Needs Rust, Node.js 22+, and the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/).
+Local models need vision, tool calls, and **32k+ context**.
 
-## Shortcuts
+---
 
-```md
-# shortcuts.md
+## 🛡️ 8. Safety and Privacy
 
-talk       Ctrl + Alt
-highlight  hold and circle the area
-type       Ctrl + Shift
-show       Ctrl + Shift + S
-```
-
-## Models
-
-```md
-# models.md
-
-- Gemini    free key, AI Studio
-- Claude    subscription
-- ChatGPT   subscription
-- Local     Ollama, LM Studio
-```
-
-- Free Gemini key: [AI Studio](https://aistudio.google.com/apikey)
-- Local models need vision, tool calls, **32k+ context**
-
-## Safety
-
-Risky things start off. Defaults:
+Risky things start off:
 
 ```jsonc
 // Change them in the panel. Fixed rules can't be turned off.
@@ -135,23 +174,29 @@ Risky things start off. Defaults:
 }
 ```
 
-- Data goes only to the model you pick ([PRIVACY.md](PRIVACY.md))
-
-## Settings
-
-- Starters to copy into `~/Chotu/Data/settings.json` (keys stay in the keychain): [Classic](docs/settings.classic.example.json), [Live](docs/settings.live.example.json)
+Data goes only to the model you pick. See [PRIVACY.md](PRIVACY.md).
+Settings starters: [Classic](docs/settings.classic.example.json),
+[Live](docs/settings.live.example.json), copied into `~/Chotu/Data/settings.json`.
+Keys stay in your operating system keychain.
 
 ---
 
-## Credits
+## 🛠️ 9. Tech Stack
 
-- Based on [Jarvis](https://github.com/EricTechPro/jarvis) by Eric Tech
-- Jarvis is based on [Roamies](https://github.com/KenKaiii/Roamies) by Ken Kai
-- Agent: Ken Kai's [gg-framework](https://github.com/KenKaiii/gg-framework)
-- Modified by Kasaam Ali, 2026: renamed to CHOTU, walking robot character, Roman Urdu and English
-- License: [AGPL-3.0](LICENSE). Share source if you ship changes
-- Other licenses: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
+| Part | Technology |
+| :--- | :--- |
+| Desktop shell | Tauri 2, Rust |
+| Frontend | Vanilla JavaScript, HTML, CSS |
+| Agent sidecar | Node.js 22, gg-framework |
+| AI models | Gemini, Claude, ChatGPT, Ollama, LM Studio |
+| Speech | Parakeet, Apple recognizer, Gemini, Fish Audio |
+| Platforms | Windows, macOS, Linux |
 
-<sub>Not affiliated with Marvel, Disney or Valve.</sub>
+---
+
+## 📄 License
+
+[AGPL-3.0](LICENSE). Share source if you ship changes.
+Other licenses: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 <p align="center"><sub>Made by Kasaam Ali, for Pakistani users</sub></p>
